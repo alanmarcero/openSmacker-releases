@@ -35,7 +35,7 @@ If macOS or Linux release archives are published later, standard plugin folders 
 
 ## Platform status
 
-All plugins in this collection are in beta, and features or parameters may change between releases. Prebuilt GitHub releases currently target Windows x64; macOS and Linux builds are not yet kept up to date. Source code lives in a separate private repository.
+All plugins in this collection are in beta, and features or parameters may change between releases. Prebuilt GitHub releases currently target Windows x64; macOS and Linux builds are not yet kept up to date. Source code is available at [alanmarcero/openSmacker](https://github.com/alanmarcero/openSmacker).
 
 ## License
 
