@@ -1,6 +1,6 @@
 # openSmacker
 
-A tunable percussion synthesizer plugin for dance snares, toms, FM bells, and rim shots, combining modal shell synthesis, nonlinear snare wires, and four-mode transient shaping.
+A tunable percussion synthesizer plugin for snares, toms, bells, and rim shots. Each hit layers a struck drum body, wires, and a transient. The pitch, tail, drive, reverb, reverse, output, and MIDI controls work the same way as in openKicker.
 
 [Download latest release](https://github.com/alanmarcero/openSmacker-releases/releases/latest) | [Install with OpenVST Manager](https://github.com/alanmarcero/alan-m-OpenVSTManager-releases/releases/latest) | [All plugins](https://alanmarcero.com/plugins)
 
@@ -8,18 +8,29 @@ A tunable percussion synthesizer plugin for dance snares, toms, FM bells, and ri
 
 ## Features
 
-openSmacker synthesizes four percussion voice modes (`Snare`, `Tom`, `Bell`, `Rim`) across four views (`Hit`, `Layers`, `Effects`, and `MIDI`) with an `Advanced controls` toggle for extended filter, flam, and effects parameters.
+The editor has three pages. `Hit` shapes the sound, `Perform` holds flams, rolls, velocity, and MIDI, and `Effects` holds reverse, drive, compressor, echo, and reverb. `Advanced controls` adds the less common controls to every page.
 
-| Section | Highlights |
-| --- | --- |
-| Body & tuning | Struck 2-pole shell modal bank (Snare, Tom, Rim) or 4x oversampled FM synthesis (Bell), Shell Q, 15 to 1200 ms body decay, two-stage pitch sweep (-24 to +36 st), key tracking, and 12 dB/oct ZDF SVF high-pass and low-pass filters |
-| Wires & sizzle | Four textures (`Snare wires` via an 8-comb nonlinearly coupled bank, `White sizzle`, `Velvet air`, `Metallic ring`), wire tension, attack/hold/decay/curve shaping, filters, and stereo width |
-| Strike & flam | Four strike types (`Stick`, `Mallet`, `Rimshot`, `Laser`), strike frequency and filters, plus 1 to 5 pre-strike flam hits with spacing, decay, humanization, and stereo spread |
-| Envelope & MIDI | `One-shot` or `Hold notes` ADSR (release up to 20 s), separate velocity/aftertouch/CC depth per layer, host-synced `1/8`, `1/16`, and `1/32` rolls with probability and accents, right-click `Lock Param`, and right-click MIDI CC (0-127) mapping |
-| Effects & Output | 4x oversampled ADAA pre-sum saturation (`Tape`, `Tube`, `Hard clip`, `Wavefold`), parallel compressor, 8-line FDN gated reverb, echo, host-synced reverse swell, `Freeze hit`, `Drag WAV` export, stereo width, note-snapped 3-band EQ (+/-12 dB), and brickwall limiter |
-| Routing & presets | 56 factory presets across 6 dance styles (Uplifting, Rolling, Progressive, Psy, Tech, Classic), main stereo output plus optional dry `Body`, `Wires`, and `Transient` auxiliary buses, 0 samples latency, Undo/Redo, A/B compare, and 70% to 200% window scaling |
+- Four drums (`Snare`, `Tom`, `Bell`, `Rim`) on pads next to a waveform of the hit as it plays, with every effect included.
+- A pitch dive of up to 6 octaves, and a second, faster snap of up to 5 octaves for a harder attack. `Root` sets the note that `Audition` and rolls play, and `Tracking` sets how far the pitch follows the keys.
+- Four wire sources (`Snare Wires`, `White Sizzle`, `Velvet Air`, `Metallic Ring`) and four transients (`Stick`, `Mallet`, `Rimshot`, `Laser`), each with its own level and filters.
+- Separate decay times and curves for the body and the wires, from 15 ms to 4 s until silence.
+- `Hold MIDI notes` turns the drum into an instrument with an ADSR envelope and up to 8 notes. `Mono` lets each hit stop the one before it.
+- `Freeze` renders the hit into the project and plays the recording on every key. Levels, filters, and effects stay live.
+- Flams of 1 to 5 strokes, and host-synced rolls with accents and probability.
+- Reverse swells that land on the beat, 4x oversampled drive, a parallel compressor, a tempo echo, and a reverb with a gate that reopens on every hit.
+- A 3-band EQ with frequencies that snap to notes, and a lookahead limiter that holds every peak below `Ceiling`.
+- 56 factory presets in six styles: 16 Uplifting, and 8 each in Rolling, Progressive, Psy, Tech, and Classic.
+- Searchable user presets with favorites in `Documents/Alan Marcero/openSmacker/Presets`, a patch library, undo and redo, A/B compare, and drag and drop of the hit as a 24-bit WAV.
 
-User presets save to `Documents/Alan Marcero/openSmacker/Presets` with search and favorites in the preset browser.
+## Outputs and latency
+
+The main stereo output comes with three optional stereo outputs for the body, the wires, and the transient. They follow the level and the filters of their layer and skip the effects.
+
+The limiter looks 64 samples ahead, and the plugin reports that latency to the host. The zero-latency mode in `Setup` turns the lookahead off.
+
+## Projects from version 2
+
+Version 3 has a new synth. Projects, A/B slots, and user presets from version 2 load with their controls converted, their MIDI CC assignments, and their frozen hits. They do not sound identical, so keep version 2 for a mix that must not change.
 
 ## Installation
 
@@ -28,6 +39,7 @@ Install with [OpenVST Manager](https://github.com/alanmarcero/alan-m-OpenVSTMana
 For manual installation on Windows x64, download `openSmacker-Windows.zip` from the [latest GitHub Release](https://github.com/alanmarcero/openSmacker-releases/releases/latest), extract it, and copy the formats you use into standard system plugin directories:
 
 - VST3 (`openSmacker.vst3`): `C:\Program Files\Common Files\VST3`
+- CLAP (`openSmacker.clap`): `C:\Program Files\Common Files\CLAP`
 - LV2 (`openSmacker.lv2`): `C:\Program Files\Common Files\LV2`
 - Standalone (`openSmacker.exe`): run from any folder
 
